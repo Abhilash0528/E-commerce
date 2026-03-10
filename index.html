@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini E-Commerce</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <h2>Mini E-Commerce</h2>
+        <nav>
+            <button onclick="navigate('home')">Home</button>
+            <button onclick="navigate('cart')">Cart (<span id="cartCount">0</span>)</button>
+            <button onclick="navigate('orders')">Orders</button>
+            <button onclick="navigate('login')">Login</button>
+        </nav>
+    </header>
+
+    <!-- Home Page -->
+    <section id="homePage" class="page">
+        <div class="controls">
+            <input type="text" id="searchInput" placeholder="Search product..." onkeyup="renderProducts()">
+
+            <select id="sortSelect" onchange="renderProducts()">
+                <option value="">Sort By</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+                <option value="rating">Rating</option>
+            </select>
+
+            <input type="number" id="minPrice" placeholder="Min Price" onchange="renderProducts()">
+            <input type="number" id="maxPrice" placeholder="Max Price" onchange="renderProducts()">
+
+            <input type="number" id="minRating" placeholder="Min Rating" onchange="renderProducts()">
+            <input type="number" id="maxRating" placeholder="Max Rating" onchange="renderProducts()">
+        </div>
+
+        <div id="productContainer" class="product-grid"></div>
+    </section>
+
+    <!-- Cart Page -->
+    <section id="cartPage" class="page hidden">
+        <h2>Your Cart</h2>
+        <div id="cartContainer"></div>
+        <h3>Total: ₹<span id="cartTotal">0</span></h3>
+        <button onclick="navigate('order')">Order Now</button>
+    </section>
+
+    <!-- Login Page -->
+    <section id="loginPage" class="page hidden">
+        <h2>Login</h2>
+        <input type="email" id="loginEmail" placeholder="Email">
+        <input type="password" id="loginPassword" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <p>Don't have an account? <a href="#" onclick="navigate('signup')">Create Account</a></p>
+        <p id="loginError" class="error"></p>
+    </section>
+
+    <!-- Signup Page -->
+    <section id="signupPage" class="page hidden">
+        <h2>Create Account</h2>
+        <input type="text" id="firstName" placeholder="First Name">
+        <input type="text" id="lastName" placeholder="Last Name">
+        <input type="email" id="signupEmail" placeholder="Email">
+        <input type="password" id="signupPassword" placeholder="Password">
+        <button onclick="createAccount()">Create</button>
+        <p id="signupError" class="error"></p>
+    </section>
+
+    <!-- Order Page -->
+    <section id="orderPage" class="page hidden">
+        <h2>Complete Order</h2>
+        <textarea id="address" placeholder="Delivery Address"></textarea>
+        <input type="text" id="card" placeholder="Card Number">
+        <h3>Total (incl 8% GST): ₹<span id="orderTotal"></span></h3>
+        <button onclick="buy()">Buy</button>
+    </section>
+
+    <!-- Orders Page -->
+    <section id="ordersPage" class="page hidden">
+        <h2>Your Orders</h2>
+        <div id="ordersContainer"></div>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+</html>
